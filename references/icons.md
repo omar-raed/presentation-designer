@@ -5,7 +5,7 @@ Add icons when the user asks for them, or offer them for steps, features, catego
 ## Choose
 
 1. Pick one idea per icon from the slide's content (a deadline is a clock, not a generic star).
-2. Pick **one style for the whole deck**: `line` (minimal), `duotone` (line with soft accent fill, the default), or `badge` (white on an accent circle).
+2. Pick **one style for the whole deck**: `line` (minimal), `duotone` (line with soft accent fill, the default), `badge` (white on an accent circle), `tile` (white on an accent rounded square), or `glow` (accent on a soft halo). Each preset in styles.json names its default.
 3. Use the theme colors.
 
 ## Make

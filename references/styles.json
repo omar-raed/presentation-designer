@@ -1,0 +1,7 @@
+{
+ "minimal":   {"name":"Executive Minimal","bg":"FAFAF9","card":"FFFFFF","title":"0F172A","text":"334155","accent":"2563EB","line":"E2E8F0","font":"Inter","font_ar":"IBM Plex Sans Arabic","icons":"line","best":"Leadership reviews, proposals","best_ar":"مراجعات الإدارة والمقترحات"},
+ "consulting":{"name":"Consulting","bg":"FFFFFF","card":"F3F6F9","title":"0B2545","text":"33415C","accent":"00695C","line":"CBD5E1","font":"Source Serif 4","font_body":"Inter","font_ar":"Tajawal","icons":"badge","best":"Decisions, business cases, audits","best_ar":"القرارات ودراسات الجدوى"},
+ "bento":     {"name":"Bento Grid","bg":"FFFFFF","card":"F6F8FB","title":"162E5C","text":"334155","accent":"007A36","line":"E2E8F0","font":"Manrope","font_ar":"Noto Kufi Arabic","icons":"tile","best":"Training, safety procedures","best_ar":"التدريب وإجراءات السلامة"},
+ "data":      {"name":"Data & Analytics","bg":"FFFFFF","card":"F8FAFC","title":"0F172A","text":"334155","accent":"0369A1","line":"E2E8F0","font":"IBM Plex Sans","font_ar":"IBM Plex Sans Arabic","icons":"duotone","best":"KPI and monthly reports","best_ar":"تقارير المؤشرات الشهرية"},
+ "keynote":   {"name":"Dark Keynote","bg":"0B0F19","card":"131B2E","title":"F8FAFC","text":"CBD5E1","accent":"38BDF8","line":"1E293B","font":"Space Grotesk","font_ar":"Cairo","icons":"glow","best":"Launches, campaigns, big talks","best_ar":"الإطلاقات والحملات"}
+}

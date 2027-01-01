@@ -6,7 +6,8 @@ A reusable, agent-agnostic AI skill that creates, redesigns, and polishes PowerP
 
 - **Any type:** pitch, sales, report, data readout, proposal, training, academic, keynote, project update, event.
 - **Many inputs:** topic, outline, document, dataset, `.pptx` file, company template, or a photo/screenshot of a slide (needs an image-capable model).
-- **Design:** 4 presets or a custom theme, layout library, chart guide.
+- **Design:** 5 styles (with previews) or a custom theme, layout library, chart guide.
+- **Design only mode:** restyle a deck while a script verifies that text and photos did not change.
 - **Icons:** optional matching icons in three styles and your deck colors.
 - **Arabic/RTL** and Latin typography.
 - **Quality:** contrast rules, automated deck check, rendering, and a scorecard.
@@ -45,6 +46,6 @@ Copy the **whole folder** (not only `SKILL.md`) into your tool's skills director
 ```
 SKILL.md       workflow and core rules
 references/    presets, types, themes, layouts, charts, inputs, Arabic, integrity, QA
-scripts/       make_icons.py, contrast.py, check_deck.py, extract_pptx.py, render.sh
+scripts/       compare_decks.py, style_preview.py, make_icons.py, contrast.py, check_deck.py, extract_pptx.py, render.sh
 examples/      preset sketches
 ```

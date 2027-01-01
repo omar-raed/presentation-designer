@@ -28,7 +28,7 @@ ICONS = {
     "document": ('<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>',
                  '<path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>'),
 }
-STYLES = ("line", "duotone", "badge")
+STYLES = ("line", "duotone", "badge", "tile", "glow")
 
 
 def hex_color(value):
@@ -44,10 +44,31 @@ def svg(name, style, color, accent):
     if style == "badge":
         body = (f'<circle cx="12" cy="12" r="12" fill="{accent}"/>'
                 f'<g transform="translate(4.8 4.8) scale(.6)" {pen.format("#FFFFFF")}>{base}{detail}</g>')
+    elif style in ("tile", "glow"):
+        if style == "tile":
+            back, stroke = f'<rect width="24" height="24" rx="6" fill="{accent}"/>', "#FFFFFF"
+        else:
+            back = (f'<circle cx="12" cy="12" r="12" fill="{accent}" fill-opacity=".10"/>'
+                    f'<circle cx="12" cy="12" r="9" fill="{accent}" fill-opacity=".14"/>')
+            stroke = accent
+        body = f'{back}<g transform="translate(4.8 4.8) scale(.6)" {pen.format(stroke)}>{base}{detail}</g>'
     else:
         tint = f'<g fill="{accent}" fill-opacity=".18">{base}</g>' if style == "duotone" else ""
         body = f'{tint}<g {pen.format(color)}>{base}{detail}</g>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24">{body}</svg>\n'
+
+
+def to_png(path):
+    out = path.with_suffix(".png")
+    if shutil.which("rsvg-convert"):
+        subprocess.run(["rsvg-convert", str(path), "-o", str(out)], check=True)
+        return True
+    try:
+        import cairosvg
+    except (ImportError, OSError):
+        return False
+    cairosvg.svg2png(url=str(path), write_to=str(out))
+    return True
 
 
 def main():
@@ -63,13 +84,13 @@ def main():
     if unknown:
         ap.error(f"unknown icon(s): {', '.join(unknown)}. Available: {', '.join(ICONS)}")
     args.out.mkdir(parents=True, exist_ok=True)
-    converter = shutil.which("rsvg-convert")
+    missing_png = False
     for name in args.names or ICONS:
         path = args.out / f"{name}.svg"
         path.write_text(svg(name, args.style, args.color, args.accent), encoding="utf-8")
-        if converter:
-            subprocess.run([converter, str(path), "-o", str(path.with_suffix(".png"))], check=True)
-    print(f"Icons written to {args.out}/" + ("" if converter else " (SVG only: rsvg-convert not found)"))
+        if not to_png(path):
+            missing_png = True
+    print(f"Icons written to {args.out}/" + (" (SVG only: install cairosvg or rsvg-convert)" if missing_png else ""))
 
 
 if __name__ == "__main__":

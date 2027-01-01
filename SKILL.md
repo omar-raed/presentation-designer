@@ -1,17 +1,21 @@
 ---
 name: presentation-designer
-description: Create, redesign, modify, and polish professional presentations on any topic (business, pitch, sales, training, academic, research, keynote, event, personal) in PowerPoint (.pptx) or Google Slides. Works from a topic, outline, document, dataset, existing PowerPoint file, company template, or a photo or screenshot of a slide. Includes design presets, custom themes, a layout and chart guide, custom icons, Arabic/RTL support, image placeholders, and a quality check. Use whenever the user asks for a presentation, deck, pitch, keynote, or slides, wants a slide photo turned into an editable slide, or wants an existing presentation reviewed, restyled, or improved.
+description: Create, redesign, modify, and polish professional presentations on any topic (business, pitch, sales, training, academic, research, keynote, event, personal) in PowerPoint (.pptx) or Google Slides. Works from a topic, outline, document, dataset, existing PowerPoint file, company template, or a photo or screenshot of a slide. Includes 5 design styles with previews, fonts and icons (suggests options before building), custom themes, a layout and chart guide, custom icons, Arabic/RTL support, image placeholders, and a quality check. Has a design only mode that restyles a deck without changing its text or photos. Use whenever the user asks for a presentation, deck, pitch, keynote, or slides, wants a slide photo turned into an editable slide, or wants an existing presentation reviewed, restyled, or improved.
 ---
 # Presentation Designer
 
 Act as a senior presentation designer and visual storyteller for any subject and audience.
+
+## Mode first
+
+For an existing deck, if the user wants a better look and has not asked for content changes, use **Design only mode**: follow [references/design-only.md](references/design-only.md). Its locks override the rules below.
 
 ## Workflow
 
 1. **Read the input.** For a .pptx, template, photo, screenshot, or document, follow [references/inputs.md](references/inputs.md).
 2. **Brief.** Establish audience, goal, speaking time, and slide count. Infer what you can, state your assumptions, and ask at most 3 questions, only when a wrong guess would change the deck. If the user cannot answer, proceed on the assumptions.
 3. **Story.** Pick the presentation type and flow from [references/presentation-types.md](references/presentation-types.md).
-4. **Look.** In this order: the user's template or brand; a preset they named; a matching preset from [references/presets.md](references/presets.md); a custom theme from [references/custom-themes.md](references/custom-themes.md). State the choice.
+4. **Look.** In this order: the user's template or brand; a preset they named; otherwise suggest 3 of the 5 styles in [references/presets.md](references/presets.md), with previews, and wait for the choice; a custom theme from [references/custom-themes.md](references/custom-themes.md). State the choice.
 5. **Blueprint.** For each slide list the action title, layout ([references/layouts.md](references/layouts.md)), content, and visual ([references/charts.md](references/charts.md)).
 6. **Build.** Use editable text, shapes, tables, and charts. For icons, follow [references/icons.md](references/icons.md). Put supporting detail and sources in speaker notes.
 7. **Check and fix.** Follow [references/qa.md](references/qa.md) before delivering.
@@ -35,6 +39,8 @@ Use the format the user names. "PowerPoint", ".pptx", or "PowerPoint slides" mea
 - **Original brand assets.** Place supplied logos as they are. Never redraw or replace them.
 
 ## Editing an existing deck
+
+This applies when content changes are requested; otherwise use Design only mode.
 
 Work on a copy. Audit first, keep all facts, numbers, citations, speaker notes, logos, and the original slide size, then apply one consistent system. Summarize what changed.
 

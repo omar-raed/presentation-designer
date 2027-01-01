@@ -1,7 +1,26 @@
-# Design Presets
+# Design Presets: 5 Styles
 
-When the user specifies a preset, use it directly. **When the user does not name a preset, auto-select the best-matching preset below from the deck's topic, audience, and tone, and explicitly state which preset was chosen before building.** If the user supplies brand guidelines (colors, fonts, logos), adapt the chosen preset's tokens to match their brand while preserving its layout discipline.
+Machine-readable colors, fonts, and icon style live in [styles.json](styles.json); where this file and styles.json differ on fonts or icons, styles.json wins.
 
+## Suggest before building
+
+Unless the user named a style or supplied a template or brand:
+
+1. Recommend the **3 best-fitting** styles (all 5 if asked), one line each: why it fits, fonts, icon style. Mark one as recommended.
+2. Show them: `python scripts/style_preview.py --title "..." --points "A|B|C" --styles minimal,consulting,data` (add `--lang ar` for Arabic), then `scripts/render.sh preview.pptx`.
+3. Wait for the choice. If the user cannot answer, use the recommended one.
+
+| # | Key | Style | Fonts (Latin / Arabic) | Icons |
+|---|---|---|---|---|
+| 1 | minimal | Executive Minimal | Inter / IBM Plex Sans Arabic | line |
+| 2 | consulting | Consulting | Source Serif 4 + Inter / Tajawal | badge |
+| 3 | bento | Bento Grid | Manrope / Noto Kufi Arabic | tile |
+| 4 | data | Data & Analytics | IBM Plex Sans / IBM Plex Sans Arabic | duotone |
+| 5 | keynote | Dark Keynote | Space Grotesk / Cairo | glow |
+
+These fonts are free Google Fonts. Confirm they are installed where the deck will be opened; otherwise embed them, or use Calibri (Latin) and Arial or Tahoma (Arabic) and say so.
+
+## Style details
 All presets target 16:9 widescreen (10 x 5.625 in) for new decks and work seamlessly with **Image Placeholder Mode**.
 
 ### 1. Split Bento
@@ -40,9 +59,18 @@ All presets target 16:9 widescreen (10 x 5.625 in) for new decks and work seamle
 - **Visual / icon style:** Dramatic dark-mode product mockups, luminous simple vector icons, crisp edge-lit photography, and glowing accent-highlighted hero numbers. Avoid cluttered multi-series charts or dense bullet lists.
 - **RTL / Arabic:** Enable `rtl="1"`; right-anchor hero statements and directional progress cues; ensure Arabic display fonts use slightly looser line-height (1.25–1.35) so ascenders/descenders never clip.
 
+### 5. Consulting
+
+- **Best for:** Decisions, business cases, audit findings, management recommendations.
+- **Canvas & layout:** Full-sentence action title over a thin navy rule, numbered evidence rows or a clean table, source line at the bottom. Answer first, then proof.
+- **Palette:** `#FFFFFF` canvas, `#F3F6F9` rows, `#0B2545` navy titles, `#00695C` teal accent, `#33415C` text.
+- **Typography:** Latin: Source Serif 4 titles with Inter body. Arabic: Tajawal.
+- **Visual / icon style:** Small solid badge icons, used sparingly; simple charts with direct labels.
+- **RTL / Arabic:** Numbers and icons start from the right; tables lead from the right.
+
 # Image Placeholder Mode
 
-Activate this option whenever the user asks to leave placeholders for images, insert their own photos later, or build a reusable slide template without generated photos. Compatible with all four presets.
+Activate this option whenever the user asks to leave placeholders for images, insert their own photos later, or build a reusable slide template without generated photos. Compatible with all five presets.
 
 - **Do not generate AI photos** for slots marked as placeholders.
 
