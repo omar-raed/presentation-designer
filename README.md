@@ -13,6 +13,17 @@ A reusable, agent-agnostic AI skill that creates, redesigns, and polishes PowerP
 - **Quality:** contrast rules, automated deck check, rendering, and a scorecard.
 - **Honesty:** no invented facts; extra care for safety, medical, legal, and financial content.
 
+## Latest Update (January 1, 2027)
+
+Commit [`0918ec5`](https://github.com/omar-raed/presentation-designer/commit/0918ec5b1949d693d951fa42c04200af6b56ad41) introduced:
+
+- **Design only mode** (`references/design-only.md`): restyles existing decks while locking every word, number, photo, logo, chart value, table value, speaker note, and slide order/size.
+- **Deck comparison verifier** (`scripts/compare_decks.py`): checks that text and media stayed unchanged after a design-only restyle (supports `--allow-numbers` for approved step numbers).
+- **5th preset & style catalog** (`references/styles.json`, updated `references/presets.md`): added **Consulting** alongside Executive Minimal, Bento Grid, Data & Analytics, and Dark Keynote, with Latin/Arabic font pairings and icon styles.
+- **Style previews & icon updates** (`scripts/style_preview.py`, updated `scripts/make_icons.py`, `references/icons.md`): generates previews for the 5 styles and expands icon rendering options.
+- **Explicit Python dependencies** (`requirements.txt`).
+- **Updated workflow docs** (`SKILL.md`, `README.md`): routes look-only edits to Design only mode and suggests 3 of the 5 styles with previews before building.
+
 ## Presets
 
 Style sketches with placeholder content; real decks will vary.
